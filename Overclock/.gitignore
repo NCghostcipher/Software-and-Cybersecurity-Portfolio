@@ -16,3 +16,9 @@ __pycache__/
 build/
 dist/
 nbproject/private/
+
+# Private deployment configuration and database backups
+wrangler.production.jsonc
+*.backup.sql
+.wrangler/
+.dev.vars*

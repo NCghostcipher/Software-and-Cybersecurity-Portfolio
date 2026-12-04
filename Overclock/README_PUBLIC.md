@@ -1,2 +1,5 @@
-# Overclock — The Lost System 2.0.3
-Gioco web con musica, mappa, boss e classifica. `npm install`, `npm test`, `npm run db:local`, `npm run dev`. Il file wrangler.jsonc contiene un ID D1 segnaposto per il database locale. Prima del deploy creare una propria istanza D1 e sostituire l'ID con quello nuovo. I link example.invalid sono segnaposto, non demo attive. Non usare il database remoto di un altro account.
+# Overclock — The Lost System 2.1.0
+
+Public portfolio edition / Edizione pubblica del portfolio.
+
+See [README.md](README.md) (Italiano), [README.en.md](README.en.md) (English) and [SECURITY.md](SECURITY.md). Production account identifiers and private settings are not included. The leaderboard is a demonstration feature, not a verified competitive ranking.

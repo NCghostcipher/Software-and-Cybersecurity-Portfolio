@@ -11,7 +11,8 @@ const DB={
     async run(){const x=db.prepare(sql).run(...params);return {meta:{changes:x.changes}};}
   }}
 };
-const env={DB,ASSETS:{fetch:async ()=>new Response('static')}};
+const allow={limit:async()=>({success:true})};
+const env={DB,START_LIMIT:allow,API_LIMIT:allow,GLOBAL_LIMIT:allow,ASSETS:{fetch:async ()=>new Response('static')}};
 const request=(method,path,data)=>new Request('https://overclock.example'+path,{method,headers:{'content-type':'application/json'},body:data&&JSON.stringify(data)});
 const fetch=async(method,path,data)=>{
  const r=await handler.fetch(request(method,path,data),env);
@@ -58,5 +59,5 @@ if(finishedCannotQuit.data.abandoned!==false)throw Error('abandon deleted a comp
 const boardAfterQuit=await fetch('GET','/api/leaderboard');
 if(boardAfterQuit.data.items.length!==1||boardAfterQuit.data.items[0].nickname!=='TEST_PLAYER')throw Error('quit polluted leaderboard');
 const version=await fetch('GET','/api/health');
-if(version.data.version!=='2.0.3')throw Error('health version mismatch');
+if(version.data.version!=='2.1.0')throw Error('health version mismatch');
 console.log('API TEST PASS: abandon deletes unscored run, no late finish, idempotency, completed score safe, leaderboard unchanged');

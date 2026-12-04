@@ -1,24 +1,25 @@
-# OVERCLOCK 2.0.3 — TEST E CONTROLLI
+# Overclock 2.1.0 — Test e controlli / Test results
 
-Data: 23 novembre 2026. Risultati eseguiti sul pacchetto locale.
+## Eseguiti / Executed
+`npm test` con Node v22.16.0, SQLite in memoria reale e interfaccia D1 simulata; nessun servizio remoto contattato dai test.
 
-| Controllo | Esito |
+| Suite | Esito / Result |
 |---|---|
-| `/api/start`, boss alternati, `/api/finish`, leaderboard | Superato |
-| `/api/abandon`: partite incomplete escluse dalla classifica | Superato |
-| D1/SQLite: script idempotente, tabella `runs`, tabella `boss_rotation` | Superato |
-| Controlli P/Pausa, Esc libero, fullscreen | Superato |
-| Nebbia di guerra: solo stanze visitate + adiacenti | Superato |
-| Minimap con dimensioni adattive | Superato |
-| Presenza e formato dei 3 file MP3 | Superato |
-| Decodifica e riproduzione effettiva dell'MP3 in Chromium dopo clic su Inizia | Superato |
-| Interruttori musica dentro/fuori fullscreen, volume in pausa | Superato |
-| Nessuna eccezione JS nella prova locale nel browser | Superato |
+| API (rotazione boss, classifica, punteggio, doppio invio, abbandono) | PASS |
+| Schema SQL (idempotenza, conservazione punteggi) | PASS |
+| Coerenza UI statica | PASS |
+| Minimappa | PASS |
+| Audio (file MP3 e riferimenti) | PASS |
+| Security: 27 verifiche aggiuntive / additional checks | PASS |
 
-I test riproducibili da qualsiasi PC con Node.js sono avviabili con `npm.cmd test`.
+I test di sicurezza verificano limitatori prima del DB, assenza binding, origine, tipo/limite JSON, stream, UTF-8, metodi, errori asincroni, token, plausibilità, doppio invio, scadenza, cancellazione a lotti e conservazione dei risultati.
 
-Test browser: una prova di Chromium ha caricato l'HTML/CSS/JS locale con file audio MP3 incorporati come data URL per aggirare il blocco amministrativo all'accesso a localhost nell'ambiente di verifica. La riproduzione è stata verificata con la normale politica autoplay del browser (non bypassata), dopo un clic utente. L'interfaccia è stata controllata anche in fullscreen.
+The security tests use mocked rate limiter responses; they do not exercise actual Cloudflare edge counters. The database schema is unchanged from 2.0.3. No production data was accessed or changed.
 
-**Limite della verifica:** non è stato eseguito un deploy sull'account Cloudflare dell'utente. Dopo il deploy occorre controllare il comportamento con i file MP3 serviti dal Worker reale, i tre PC e il database online.
+## Non eseguiti / Not executed
+- Real Wrangler/Miniflare integration and cron execution on Cloudflare.
+- Live deployment or live attack simulation.
+- Complete interactive browser gameplay, fullscreen or audio playback.
+- Resolved dependency vulnerability audit (`npm audit`), since a verified lockfile and installed dependencies are not included. Generate it on the target machine and review before deploying.
 
-**SQL:** nessuna modifica allo schema in 2.0.3, quindi nessuna migrazione richiesta rispetto a 2.0.2. `schema.sql` rimane incluso nel pacchetto.
+See `test-security.mjs` for reproducible checks. Run `npm.cmd test` on Windows. The version is not a guarantee of production security.

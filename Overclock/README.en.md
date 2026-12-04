@@ -1,25 +1,36 @@
-# Overclock — The Lost System 2.0.3
+# Overclock — The Lost System 2.1.0
 
 [Italiano](README.md) | English
 
-## Overview
-Web roguelike with rooms, bosses, items, minimap, music and leaderboard. The game runs in the browser; Cloudflare Workers provides leaderboard APIs and D1 stores results.
+A web roguelike with combat, random rooms, alternating bosses, items, minimap, music, pause menu and shared leaderboard. The browser runs the game; Cloudflare Workers serves the APIs and D1 stores results.
 
-## Requirements
-Node.js with npm and internet access to install Wrangler. A real cloud database is not needed for local development.
+## Local setup (Windows)
+Node.js 22.13+ with npm and internet access to install Wrangler. Use `npm.cmd` if PowerShell blocks npm.ps1.
 
-## Local startup
-From `Overclock`:
-```sh
-npm install
-npm test
-npm run db:local
-npm run dev
+```powershell
+npm.cmd install
+npm.cmd audit
+npm.cmd test
+npm.cmd run db:local
+npm.cmd run dev
 ```
-Open the local URL printed by Wrangler (usually `http://localhost:8787`). Start a game, explore rooms, try the minimap and check the leaderboard. Test scores stay in the local database.
+Open the local address printed by Wrangler. Local development and tests do not require the production database. Do not use the production configuration for `dev`.
+
+## Security Update 2.1
+- Cloudflare rate-limit bindings for game creation, other API calls and aggregate traffic before D1 queries; fail closed if bindings are missing.
+- Streaming byte limit on JSON bodies, MIME and UTF-8 validation, and rejection of cross-site browser POSTs.
+- Double-UUID game tokens, timing and gameplay plausibility checks, atomic single submission.
+- Scheduled bounded cleanup of expired unfinished games; completed scores are preserved.
+- Async error handling with generic responses and no logging of request bodies or game tokens.
+- Separate production configuration excluded from Git.
+
+**Limitations:** the browser remains responsible for game simulation. The leaderboard is for demonstration, not certified tournament results; plausibility checks cannot prove authentic gameplay. Rate limits are approximate per Cloudflare location, and users behind shared NAT share an IP allowance. They do not prevent all abuse or quota consumption. See [SECURITY.md](SECURITY.md).
 
 ## Structure
-`public/` contains the interface, game, audio and map; `src/worker.js` contains APIs; `schema.sql` initializes D1; `wrangler.jsonc` configures the Worker and binding. For deployment, create your own D1 instance and replace the placeholder ID; configure your own account and consult `PUBBLICAZIONE_ONLINE.md`. Run `npm run db:remote` and `npm run deploy` only against your authorized destination database.
+`public/` — game, interface, audio and map; `src/worker.js` — APIs; `schema.sql` — existing D1 schema; `wrangler.jsonc` — public/local configuration with placeholder ID; `test-*.mjs` — tests.
 
-## Verification and limitations
-API, schema, UI, map and audio tests passed during the previous review. Real deployment and a complete multiplayer session were not verified. Do not use another account's old IDs or URLs.
+## Existing deployment
+Follow [PUBBLICAZIONE_ONLINE.md](PUBBLICAZIONE_ONLINE.md). Reuse the existing Worker and D1 database to preserve the website and scores. No migration from 2.0.3 is required; do not run `db:remote` for this update. Keep a private backup before deployment.
+
+## Verification
+See [TEST_E_CONTROLLI.md](TEST_E_CONTROLLI.md). SQLite and mocked Cloudflare bindings were tested; real deployment, full browser gameplay and resolved dependency auditing were not performed.
