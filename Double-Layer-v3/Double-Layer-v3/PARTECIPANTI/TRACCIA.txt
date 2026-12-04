@@ -1,0 +1,24 @@
+CTF CRYPTO - DOUBLE LAYER V3 | EASY
+
+LA LETTERA DELL'ARCHIVISTA
+
+Un archivista ha lasciato una comunicazione cifrata all'interno di ciphertext.txt.
+Accanto al computer e' stato trovato questo appunto:
+
+"Ho usato due vecchi trucchi, non un programma moderno.
+ Prima ho cambiato le lettere con la tabella di Vigenere.
+ La mia parola chiave ha quattro lettere: e' il corpo celeste
+ che illumina le notti.
+ Poi ho scritto il testo in quattro colonne e le ho lette
+ nell'ordine dei numeri romani III - I - IV - II.
+ Per tornare indietro bisogna invertire le due operazioni."
+
+MISSIONE
+Recupera il messaggio originale e trova la flag nel formato FLAG{...}.
+
+MATERIALE
+ciphertext.txt
+
+Puoi utilizzare carta, penna, Python e strumenti gratuiti di crittografia.
+Non ti serve indovinare nessuna chiave: tutti gli elementi per ricavarle
+sono contenuti nell'appunto.

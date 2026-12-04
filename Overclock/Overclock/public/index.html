@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="theme-color" content="#080b16"/>
+  <meta name="description" content="OVERCLOCK — The Lost System. Roguelite arcade per l'Open Day: combatti, scopri artefatti e scala la classifica."/>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml"/>
+  <link rel="stylesheet" href="/style.css?v=2.0.3"/>
+  <title>OVERCLOCK — THE LOST SYSTEM</title>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div class="shell">
+    <header class="masthead">
+      <a class="brand" href="/" aria-label="OVERCLOCK, homepage"><span class="brand-symbol">ϟ</span><span>OVER<span class="accent">CLOCK</span><small>THE LOST SYSTEM</small></span></a>
+      <div class="head-right"><span id="onlineBadge" class="status"><span class="pulse-dot"></span> CONNESSIONE...</span><button id="audioBtn" class="icon-btn" title="Attiva/disattiva musica e suoni" aria-label="Musica e suoni" aria-pressed="true">♫</button><button id="fullBtn" class="icon-btn" title="Schermo intero" aria-label="Schermo intero">⛶</button></div>
+    </header>
+    <main>
+      <div class="topbar"><div class="eyebrow">OPEN DAY // ARCADE EXPERIMENT <span class="line"></span> V 2.0.3</div><div class="topbar-right"><span class="mini-tag">1 GIOCATORE / PARTITA</span><span class="mini-tag">CLASSIFICA ONLINE</span></div></div>
+      <section class="machine" aria-label="Videogioco">
+        <div class="hud" id="hud">
+          <div class="stat-block"><span class="stat-name">INTEGRITÀ</span><div class="hp-track"><div id="healthFill" class="hp-fill"></div></div><strong id="healthText">6 / 6</strong></div>
+          <div class="stat-block"><span class="stat-name">SCORE</span><strong id="scoreText" class="stat-value">000000</strong></div>
+          <div class="stat-block"><span class="stat-name">TEMPO</span><strong id="timeText" class="stat-value">00:00</strong></div>
+          <div class="stat-block last"><span class="stat-name">STANZE</span><strong id="roomText" class="stat-value">0 / 9</strong></div>
+          <button id="hudAudioBtn" class="hud-music-trigger" type="button" title="Attiva/disattiva musica" aria-label="Musica e suoni" aria-pressed="true">♫ ON</button>
+          <button id="pauseBtn" class="pause-menu-trigger" type="button" title="Apri menu partita (P)" aria-label="Apri menu partita (P)"><span aria-hidden="true">☰</span> MENU <kbd>P</kbd></button>
+        </div>
+        <div class="game-frame"><canvas id="game" width="960" height="600" aria-label="Arena di gioco" tabindex="0"></canvas>
+          <div id="pausePill" class="pause-pill hidden">⏸ IN PAUSA · P PER RIPRENDERE</div>
+          <div id="toast" class="toast hidden" role="status"></div>
+          <div id="overlay" class="overlay">
+            <div id="menuPanel" class="modal menu-modal">
+              <div class="modal-eyebrow"><span class="little-square"></span> ACCESSO AL SISTEMA / 001</div>
+              <div class="title-glow">SYSTEM <span>BREACH</span></div>
+              <p class="lead">Un virus ha preso il controllo della rete. Attraversa le stanze, trova gli artefatti e affronta uno dei <b>DUE BOSS</b>.</p>
+              <div class="menu-split"><div class="entry"><label for="nickname">IDENTIFICATIVO GIOCATORE</label><div class="input-wrap"><span>›</span><input id="nickname" maxlength="16" minlength="2" autocomplete="off" spellcheck="false" placeholder="IL_TUO_NICK"/></div><span class="input-help">2–16 caratteri · nessuna registrazione</span></div><div class="menu-info"><span class="menu-info-title">PROTOCOLLO</span><strong>09</strong><span>STANZE / RUN</span></div></div>
+              <div class="menu-actions"><button id="startBtn" class="primary">INIZIA LA PARTITA <span>↗</span></button><button id="showBoardBtn" class="secondary">CLASSIFICA <span>⌗</span></button></div>
+              <p class="error-message" id="menuError" role="alert"></p><p class="audio-hint">♫ COLONNA SONORA ORIGINALE · PARTE QUANDO INIZI A GIOCARE</p>
+            </div>
+            <div id="boardPanel" class="modal wide-modal hidden">
+              <div class="modal-eyebrow">ARCHIVIO PUNTEGGI / OPEN DAY</div><h2>HALL OF <em>FAME</em></h2>
+              <p class="subline">Miglior punteggio per nickname. Tutti i PC condividono questa classifica.</p>
+              <div class="ranking-header"><span>POS</span><span>GIOCATORE</span><span>PUNTEGGIO</span></div>
+              <div id="leaderboardRows" class="leaderboard-rows"><div class="empty-rank">Caricamento...</div></div>
+              <div class="panel-actions"><button id="boardBackBtn" class="secondary">← INDIETRO</button><button id="refreshBtn" class="secondary">↻ AGGIORNA</button></div>
+            </div>
+            <div id="itemPanel" class="modal wide-modal hidden">
+              <div class="modal-eyebrow">DATI RECUPERATI / ANOMALIA POSITIVA</div><h2>SCEGLI UN <em>ARTEFATTO</em></h2>
+              <p class="subline">Talismani e artefatti compaiono più spesso. Scegli un potenziamento permanente.</p><div id="itemChoices" class="item-choices"></div>
+            </div>
+            <div id="pausePanel" class="modal pause-modal hidden" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+              <div class="modal-eyebrow"><span class="little-square"></span> CONTROLLO SIMULAZIONE / P</div>
+              <h2 id="pauseTitle">PARTITA IN <em>PAUSA</em></h2>
+              <p class="subline">La simulazione è sospesa. Puoi riprendere dal punto esatto in cui eri rimasto oppure abbandonare la partita.</p>
+              <div class="pause-summary" aria-label="Riepilogo partita">
+                <div><small>GIOCATORE</small><strong id="pauseNickname">—</strong></div>
+                <div><small>PUNTI ATTUALI</small><strong id="pauseScore">0</strong></div>
+                <div><small>INTEGRITÀ</small><strong id="pauseHealth">6 / 6</strong></div>
+                <div><small>STANZE</small><strong id="pauseRooms">1 / 9</strong></div>
+              </div>
+              <div class="music-settings"><button id="pauseMusicBtn" type="button" aria-pressed="true" class="music-switch">♫ MUSICA ATTIVA</button><label for="musicVolume">VOLUME MUSICA <strong id="musicVolumeValue">52%</strong></label><input id="musicVolume" type="range" min="0" max="100" step="1" value="52" aria-label="Volume musica"/></div>
+              <div class="pause-actions"><button id="resumeBtn" class="primary" type="button">▶ RIPRENDI <span>↗</span></button><button id="quitBtn" class="danger-outline" type="button">↩ ABBANDONA PARTITA</button></div>
+              <p class="pause-footnote"><span class="keycap">P</span> per chiudere questo menu · <strong>Abbandonando, il punteggio non sarà salvato.</strong></p>
+            </div>
+            <div id="quitConfirmPanel" class="modal pause-modal confirm-modal hidden" role="dialog" aria-modal="true" aria-labelledby="quitConfirmTitle">
+              <div class="modal-eyebrow quit-eyebrow"><span class="little-square"></span> CONFERMA USCITA / 002</div>
+              <div class="quit-symbol" aria-hidden="true">⚠</div>
+              <h2 id="quitConfirmTitle">ABBANDONARE <em>LA PARTITA?</em></h2>
+              <p class="subline">Perderai tutti i progressi della partita attuale. <strong>Non verrà registrato nessun punteggio</strong> nella classifica online.</p>
+              <div class="pause-actions"><button id="keepPlayingBtn" class="primary" type="button">← TORNA AL MENU PAUSA</button><button id="confirmQuitBtn" class="danger-filled" type="button">ABBANDONA SENZA PUNTI</button></div>
+              <p id="quitStatus" class="error-message" role="status"></p>
+            </div>
+            <div id="endPanel" class="modal menu-modal hidden">
+              <div class="modal-eyebrow" id="endEyebrow">REPORT DI SISTEMA</div><h2 id="endTitle">RUN TERMINATA</h2><p id="endDescription" class="lead"></p>
+              <div class="end-big"><span id="endScore">0</span><small>PUNTI</small></div>
+              <div id="endStats" class="end-stats"></div>
+              <div id="endSave" class="save-status">Salvataggio punteggio...</div>
+              <div class="menu-actions"><button id="retryBtn" class="primary">GIOCA ANCORA ↗</button><button id="endBoardBtn" class="secondary">CLASSIFICA</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="below-game"><div class="control-row"><span class="kbd">W</span><span class="kbd">A</span><span class="kbd">S</span><span class="kbd">D</span><span>MUOVI</span><span class="control-sep"></span><span class="kbd">↑</span><span class="kbd">←</span><span class="kbd">↓</span><span class="kbd">→</span><span>SPARA</span><span class="control-sep"></span><span class="kbd">SPACE</span><span>DASH</span><span class="control-sep"></span><span class="kbd">P</span><span>MENU / PAUSA</span><span class="control-sep"></span><span>♫ AUDIO REGOLABILE</span></div><div class="seed" id="seedText">SEED: ----</div></div>
+      </section>
+      <section class="lower-grid"><div class="info-card"><span class="card-label">01 // OBIETTIVO</span><h3>ESPLORA. SOPRAVVIVI.<br/>DOMINA IL SISTEMA.</h3><p>Elimina i nemici per sbloccare le porte, individua i varchi rossi delle stanze boss. Trova la stanza del tesoro, raccogli talismani e affronta uno dei due boss che si alternano tra le partite.</p></div><div class="info-card"><span class="card-label">02 // MECCANICHE</span><div class="feature-list"><span>STANZE PROCEDURALI</span><span>TALISMANI PIÙ FREQUENTI</span><span>2 BOSS ALTERNATI</span><span>CLASSIFICA CONDIVISA</span></div></div><div class="info-card"><span class="card-label">03 // CREDITS</span><h3>BUILT FOR OPEN DAY</h3><p>Videogioco originale per browser desktop. Nessun download, nessun account: inserisci un nickname e gioca. Include tre brani originali e una minimappa con esplorazione progressiva.</p><button id="lowerBoardBtn" class="text-link">VEDI CLASSIFICA ↗</button></div></section>
+    </main>
+    <footer><span>OVERCLOCK / THE LOST SYSTEM</span><span>UN SOLO OBIETTIVO: BATTERE IL RECORD</span></footer>
+  </div>
+  <script type="module" src="/game.js?v=2.0.3"></script>
+</body>
+</html>

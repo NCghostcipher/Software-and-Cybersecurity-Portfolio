@@ -1,0 +1,7 @@
+services:
+  ai-containment:
+    build: .
+    ports: ['127.0.0.1:8091:8091']
+    environment:
+      AI_SESSION_SECRET: '${AI_SESSION_SECRET:?required}'
+      AI_CTF_FLAG: '${AI_CTF_FLAG:?required}'

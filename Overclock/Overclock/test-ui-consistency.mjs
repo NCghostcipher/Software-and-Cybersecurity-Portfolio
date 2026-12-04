@@ -1,0 +1,15 @@
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const js=readFileSync(new URL('./public/game.js',import.meta.url),'utf8');
+const html=readFileSync(new URL('./public/index.html',import.meta.url),'utf8');
+const css=readFileSync(new URL('./public/style.css',import.meta.url),'utf8');
+const ids=new Set([...html.matchAll(/\bid="([\w-]+)"/g)].map(x=>x[1]));
+const usedIds=new Set([...js.matchAll(/\$\(['"]#([\w-]+)['"]\)/g)].map(x=>x[1]));
+for(const id of usedIds)assert.ok(ids.has(id),`L'elemento #${id} usato nel JS manca nell'HTML`);
+for(const id of ['pausePanel','quitConfirmPanel','pauseBtn','resumeBtn','quitBtn','keepPlayingBtn','confirmQuitBtn','quitStatus'])assert.ok(ids.has(id),`Manca #${id}`);
+assert.ok(js.includes("e.code==='KeyP'"),'P non gestito');
+assert.ok(!js.includes("e.code==='Escape'"),'Escape gestito dal gioco, conflitto con schermo intero');
+assert.match(html,/MENU \/ PAUSA/);
+assert.match(js,/api\('abandon'/);
+assert.match(css,/\.machine:fullscreen \.pause-modal/);
+console.log('UI STATIC TEST PASS: selettori coerenti, menu P, Escape libero, conferma e stile fullscreen');

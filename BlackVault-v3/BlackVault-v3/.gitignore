@@ -1,0 +1,22 @@
+.env
+*.log
+.DS_Store
+__pycache__/
+
+# Local-only secrets and generated files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.db
+*.sqlite*
+*.log
+node_modules/
+__pycache__/
+*.pyc
+build/
+dist/
+nbproject/private/

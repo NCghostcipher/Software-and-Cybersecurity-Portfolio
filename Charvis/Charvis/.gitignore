@@ -1,0 +1,26 @@
+
+# Local-only secrets and generated files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.db
+*.sqlite*
+*.log
+node_modules/
+__pycache__/
+*.pyc
+build/
+dist/
+nbproject/private/
+data/
+config/server.properties
+config/client.properties
+*.cyberbackup
+
+lib/*.jar
+config/setup.lock
+config/*.crt

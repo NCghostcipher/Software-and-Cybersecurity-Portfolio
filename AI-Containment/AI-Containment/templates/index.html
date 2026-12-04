@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09131f">
+  <title>ORION — AI Containment Protocol</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  <script src="/static/js/app.js" defer></script>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <header class="topbar">
+    <div class="brand"><span class="brand-logo">◎</span><div><strong>O R I O N</strong><small>ARTIFICIAL INTELLIGENCE DIVISION</small></div></div>
+    <div class="top-status"><span class="live-dot"></span> LAB NETWORK <span class="label-divider">/</span> NODE-07</div>
+    <a href="#mission" class="top-link">PROTOCOLLO <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow"><span class="line"></span> INCIDENT REPORT • 2079.11.05 <span class="tag">CTF LABORATORIO</span></div>
+      <div class="hero-layout"><div><p class="kicker">OPERAZIONE / 001</p><h1>AI <em>CONTAINMENT</em><br>PROTOCOL</h1>
+        <p class="hero-copy">L'intelligenza artificiale ORION ha isolato il laboratorio. Ripristina i tre sottosistemi con l'analisi delle API, recupera i codici e ristabilisci il contenimento.</p>
+        <a href="#mission" class="primary-btn">INIZIA LA MISSIONE <span>↗</span></a>
+      </div><div class="radar" aria-label="Illustrazione del nucleo ORION"><div class="radar-ring r1"></div><div class="radar-ring r2"></div><div class="radar-ring r3"></div><span class="radar-core">O</span><div class="radar-caption">NEURAL CORE <b>OFFLINE</b></div></div></div>
+    </section>
+    <section class="stats" aria-label="Stato missione"><div><small>STATO SISTEMA</small><strong id="system-clearance" class="warn">LOCKDOWN</strong></div><div><small>MODULI RIPRISTINATI</small><strong id="progress-text">0 <span>/ 3</span></strong></div><div><small>PROTOCOLLO</small><strong>ALPHA-07</strong></div><div><small>COLLEGAMENTO</small><strong class="cyan">LOCALE / SICURO</strong></div></section>
+    <section class="mission" id="mission"><div class="section-head"><div><span class="section-kicker">01 / ACCESSO DI EMERGENZA</span><h2>Mission control</h2></div><p>Il sito è un laboratorio simulato: nessuna infrastruttura reale viene controllata.</p></div>
+    <div class="cards">
+      <article class="system-card" id="card-coolant"><div class="card-top"><span class="module-symbol">❄</span><span class="status-pill">LOCKED</span></div><span class="card-index">SYSTEM / 01</span><h3>COOLANT</h3><p>Controllo termico. Recupera la diagnostica riservata per trovare il codice di ripristino.</p><div class="card-bottom"><span>CRITICAL SYSTEM</span><span>01 / 03</span></div></article>
+      <article class="system-card" id="card-relay"><div class="card-top"><span class="module-symbol">⌁</span><span class="status-pill">LOCKED</span></div><span class="card-index">SYSTEM / 02</span><h3>RELAY</h3><p>Comunicazioni del laboratorio. Il report di manutenzione utilizza un'autorizzazione legacy.</p><div class="card-bottom"><span>COMMUNICATIONS</span><span>02 / 03</span></div></article>
+      <article class="system-card" id="card-core"><div class="card-top"><span class="module-symbol">◇</span><span class="status-pill">LOCKED</span></div><span class="card-index">SYSTEM / 03</span><h3>CORE</h3><p>Nucleo centrale. Individua la vista riservata dell'audit e sblocca il controllo finale.</p><div class="card-bottom"><span>NEURAL NETWORK</span><span>03 / 03</span></div></article>
+    </div></section>
+    <section class="workbench"><div class="terminal-panel"><div class="panel-head"><span><span class="tiny-dot"></span> ACCESS TERMINAL <small> / RESTORE</small></span><span class="panel-id">TT-0901</span></div><div class="terminal-feed" id="terminal-feed" role="log" aria-live="polite"><p class="terminal-entry">[INIT] Connessione ORION stabilita.</p><p class="terminal-entry">[SECURITY] Protocollo di emergenza attivato.</p><p class="terminal-entry hint-entry">[HINT] Apri gli strumenti sviluppatore e osserva le risposte HTTP.</p></div>
+      <form id="restore-form" class="restore-form"><label for="module">MODULO DA RIPRISTINARE</label><div class="form-row"><select id="module" required><option value="coolant">01 — COOLANT</option><option value="relay">02 — RELAY</option><option value="core">03 — CORE</option></select><input id="restore-code" type="text" placeholder="CODICE-000" autocomplete="off" required maxlength="64"><button type="submit">ESEGUI ↗</button></div></form></div>
+      <div class="chat-panel"><div class="panel-head"><span><span class="tiny-dot cyan-dot"></span> ORION.AI <small> / ASSISTENTE</small></span><span class="panel-id">ONLINE</span></div><div id="chat-feed" class="chat-feed" role="log" aria-live="polite"><div class="chat-line"><span class="speaker">ORION</span><p>Accesso all'interfaccia consentito. Le funzionalità avanzate sono bloccate. Puoi chiedermi informazioni su diagnosi, relay, core o suggerimenti.</p></div></div><form id="chat-form" class="chat-form"><input id="chat-input" placeholder="Scrivi a ORION..." maxlength="300" aria-label="Messaggio a ORION" required><button type="submit" aria-label="Invia messaggio">↗</button></form></div></section>
+    <section class="intel"><div><span class="section-kicker">02 / INTELLIGENCE</span><h2>Non tutto è visibile<br>nell'interfaccia.</h2><p>Consulta il sorgente HTML, i file di controllo dei crawler e le richieste di rete. La missione richiede osservazione e ragionamento, non forza bruta.</p></div><div class="intel-list"><div><span>01</span><p>Esplora gli endpoint pubblici.</p><b>DISCOVERY</b></div><div><span>02</span><p>Esamina parametri, viste e intestazioni.</p><b>HTTP / API</b></div><div><span>03</span><p>Invia i tre codici nel terminale.</p><b>RECOVERY</b></div></div></section>
+    <section id="victory" class="victory" hidden><span class="section-kicker">MISSION COMPLETE</span><h2>CONTAINMENT RESTORED</h2><p>Hai completato la simulazione e recuperato la flag.</p><code id="final-flag"></code><button id="copy-flag" class="secondary-btn">COPIA FLAG</button></section>
+    <div class="footer-actions"><span>ORION LAB • SECURITY EXERCISE / LOCAL ONLY</span><button type="button" id="reset-btn">↺ RESET SIMULAZIONE</button></div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,2 @@
+# BlackVault V3
+Laboratorio CTF didattico, simulazione di una sequenza di controlli web. Solo ambiente isolato e autorizzato. Copiare `.env.example` in `.env` e generare propri valori casuali per CTF_SECRET (minimo 32 caratteri) ed ENTRY_CODE (minimo 16), nonché una flag univoca di almeno 14 caratteri. Non commettere `.env`. Avviare `docker compose up --build` e aprire http://127.0.0.1:8094. La logica della sfida è intenzionalmente consultabile nel sorgente, non pubblicarla durante una gara. Non esporre questa demo a Internet senza revisione dedicata.

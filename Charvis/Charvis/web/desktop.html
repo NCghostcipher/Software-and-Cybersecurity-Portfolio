@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#121516"><title>Charvis</title><link rel="icon" href="/logo.png"><link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/ui.css">
+</head>
+<body>
+<a class="skip" href="#code">Vai al contenuto</a>
+<section id="pairing" aria-labelledby="pair-title">
+<div class="pair-art" aria-hidden="true"><div class="brand large"><img src="/logo.png" alt="">Charvis</div><img class="chrome" src="/links.png" alt=""></div>
+<form id="pair-form" class="pair-form"><span class="eyebrow">Accesso al profilo</span><h1 id="pair-title">Collega il tuo dispositivo</h1><p>Sul PC apri <strong>Social e smartphone</strong>. Inserisci il codice che compare nella finestra del tuo profilo.</p><label for="code">Codice monouso</label><input id="code" required maxlength="30" spellcheck="false" autocomplete="one-time-code" autocapitalize="none"><button class="primary">Collega dispositivo <span aria-hidden="true">↗</span></button></form>
+</section>
+<div id="shell" hidden>
+<aside><div class="brand"><img src="/logo.png" alt="">Charvis</div><nav aria-label="Sezioni principali" id="nav"></nav><div class="account" id="account"></div></aside>
+<main id="main" tabindex="-1"><header class="pagehead"><div><span class="eyebrow" id="section-label"></span><h1 id="title"></h1></div><div id="actions"></div></header><div id="view"></div></main>
+</div>
+<p id="notice" role="status" aria-live="polite" aria-atomic="true"></p>
+<dialog id="dialog" aria-labelledby="dialog-title"><div class="dialoghead"><h2 id="dialog-title"></h2><button id="dismiss" aria-label="Chiudi finestra">✕</button></div><div id="dialog-body"></div><p id="dialog-status" role="status"></p></dialog>
+<section id="call" aria-label="Chiamata" hidden></section>
+<script type="module" src="/app.js"></script>
+</body></html>

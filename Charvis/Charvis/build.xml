@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Charvis" default="jar" basedir=".">
+    <property file="nbproject/project.properties"/>
+    <path id="libraries"><fileset dir="lib" includes="*.jar"/></path>
+    <path id="app"><pathelement location="build/classes"/><path refid="libraries"/></path>
+    <target name="compile">
+        <mkdir dir="build/classes/art"/>
+        <copy file="assets/demo-reel.mp4" todir="build/classes/art"/>
+        <copy file="assets/chrome-links.png" todir="build/classes/art"/>
+        <copy todir="build/classes/web"><fileset dir="web"/></copy>
+        <copy todir="build/classes/sql"><fileset dir="sql" includes="*-v*.sql"/></copy>
+        <javac srcdir="src" destdir="build/classes" source="21" target="21"
+               encoding="UTF-8" includeantruntime="false" classpathref="libraries"/>
+    </target>
+    <target name="jar" depends="compile">
+        <mkdir dir="dist"/>
+        <manifestclasspath property="manifest.cp" jarfile="dist/Charvis.jar"><classpath refid="libraries"/></manifestclasspath>
+        <jar destfile="dist/Charvis.jar" basedir="build/classes">
+            <manifest><attribute name="Main-Class" value="${main.class}"/><attribute name="Class-Path" value="${manifest.cp}"/></manifest>
+        </jar>
+    </target>
+    <target name="run" depends="compile">
+        <java classname="${main.class}" classpathref="app" fork="true" failonerror="true" dir="."/>
+    </target>
+    <target name="compile-test" depends="compile">
+        <mkdir dir="build/test"/>
+        <javac srcdir="tests" destdir="build/test" source="21" target="21" encoding="UTF-8"
+               includeantruntime="false" classpathref="app"/>
+    </target>
+    <macrodef name="check"><attribute name="class"/><sequential>
+        <java classname="cyberchat.tests.@{class}" fork="true" failonerror="true" timeout="180000">
+            <jvmarg value="-Djava.awt.headless=true"/>
+            <classpath><path refid="app"/><pathelement location="build/test"/></classpath>
+        </java>
+    </sequential></macrodef>
+    <target name="test" depends="compile-test"><check class="IntegrationTest"/><check class="SocialTest"/><check class="GamesTest"/><check class="CasinoTest"/></target>
+    <target name="ui-test" depends="compile-test">
+        <java classname="cyberchat.client.ui.PanelTest" fork="true" failonerror="true" timeout="120000">
+            <jvmarg value="-Djava.awt.headless=true"/><classpath><path refid="app"/><pathelement location="build/test"/></classpath>
+        </java>
+    </target>
+    <target name="native-screen-test" depends="compile-test">
+        <java classname="cyberchat.tests.NativeScreenTest" fork="true" failonerror="true" timeout="55000">
+            <classpath><path refid="app"/><pathelement location="build/test"/></classpath>
+        </java>
+    </target>
+    <target name="load-test" depends="compile-test"><check class="LoadTest"/></target>
+    <target name="media-test" depends="compile-test"><check class="MediaEngineTest"/></target>
+    <target name="clean"><delete dir="build"/><delete dir="dist"/></target>
+</project>

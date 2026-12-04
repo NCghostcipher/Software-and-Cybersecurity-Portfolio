@@ -1,0 +1,17 @@
+BLACKVAULT — OPERATION ECLIPSE
+
+Un archivio privato ha subito un'anomalia nei controlli documentali.
+Sei stato incaricato di ricostruire l'accesso e ottenere l'attestazione digitale finale.
+
+Obiettivo: recuperare una flag nel formato FLAG{...}.
+
+Ambiente: sito Web di laboratorio messo a disposizione dall'organizzatore.
+Autorizzazione: esclusivamente l'URL comunicato per questa prova.
+
+Puoi utilizzare il browser e i normali strumenti di analisi HTTP.
+Non cercare di attaccare il sistema di hosting, altri domini o altri partecipanti.
+
+URL: [INSERISCI URL RENDER]
+CODICE DI INVITO: [INSERISCI CODICE]
+
+Non sono previsti ulteriori suggerimenti nella traccia iniziale.

@@ -1,0 +1,15 @@
+ARCHIVE 041 — CTF WORD
+======================
+Scenario: hai ricevuto una relazione interna di audit archivi.
+Sembra un documento normale, ma una procedura di ripristino simulata
+richiede due token. Il tuo obiettivo e recuperare la flag finale.
+
+Regole:
+- Usa Microsoft Word desktop in una VM/laboratorio autorizzato.
+- Nessuna credenziale vera e richiesta.
+- Non scaricare strumenti o eseguire codici esterni.
+- Le macro possono essere bloccate da Word: l'organizzatore deve
+  predisporre un ambiente di prova affidabile.
+- Puoi analizzare il documento, i suoi metadati e il codice VBA.
+
+Formato flag: FLAG{...}

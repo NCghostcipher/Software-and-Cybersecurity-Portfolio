@@ -1,0 +1,16 @@
+{
+  "name": "overclock-the-lost-system",
+  "version": "2.0.3",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "test": "node test-api.mjs && node test-schema.mjs && node test-ui-consistency.mjs && node test-minimap.mjs && node test-audio.mjs",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 execute overclock-open-day-db --local --file=./schema.sql",
+    "db:remote": "wrangler d1 execute overclock-open-day-db --remote --file=./schema.sql"
+  },
+  "devDependencies": {
+    "wrangler": "^4.45.0"
+  }
+}

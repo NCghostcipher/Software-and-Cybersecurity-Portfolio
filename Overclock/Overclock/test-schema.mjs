@@ -1,0 +1,21 @@
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const sql=readFileSync(new URL('./schema.sql',import.meta.url),'utf8');
+const db=new DatabaseSync(':memory:');
+// Simula schema già installato: rieseguire la migrazione non deve distruggere punti.
+db.exec(sql);
+const requiredRuns=['id','nickname','started_at','finished_at','score','kills','rooms','items','coins','damage_taken','victory','duration'];
+const columns=db.prepare('PRAGMA table_info(runs)').all().map(x=>x.name);
+for(const x of requiredRuns)assert.ok(columns.includes(x),'Manca colonna: '+x);
+assert.deepEqual(db.prepare('PRAGMA table_info(boss_rotation)').all().map(x=>x.name),['id','next_boss']);
+assert.ok(db.prepare('PRAGMA index_list(runs)').all().some(x=>x.name==='idx_runs_unfinished'));
+db.prepare('INSERT INTO runs(id,nickname,started_at,finished_at,score) VALUES (?,?,?,?,?)').run('run-1','PLAYER',1000,1100,2450);
+db.exec(sql);
+const saved=db.prepare('SELECT score FROM runs WHERE id=?').get('run-1');
+assert.equal(saved.score,2450,'Lo schema ha cancellato il vecchio punteggio');
+assert.equal(db.prepare('SELECT COUNT(*) AS n FROM boss_rotation').get().n,1,'Contatore boss duplicato');
+assert.equal(db.prepare('SELECT next_boss FROM boss_rotation WHERE id=1').get().next_boss,0);
+const deletion=db.prepare('DELETE FROM runs WHERE id=? AND finished_at IS NULL').run('run-1');
+assert.equal(deletion.changes,0,'Cancellato un punteggio già registrato');
+console.log('SCHEMA TEST PASS: D1/SQLite idempotente, classifiche conservate, boss_rotation, indici, abbandono sicuro');

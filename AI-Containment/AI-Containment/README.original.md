@@ -1,0 +1,2 @@
+# AI Containment
+Laboratorio CTF didattico, simulazione di fuga da un laboratorio. Non è un sistema AI reale. Copiare `.env.example` in `.env`, impostare AI_SESSION_SECRET (valore casuale lungo almeno 32 caratteri) e AI_CTF_FLAG (flag di esercitazione), quindi `docker compose up --build`; aprire http://127.0.0.1:8091. Per esecuzione Python locale impostare le medesime variabili nel terminale. Non commettere `.env`. Solo in ambiente autorizzato e isolato; le soluzioni della sfida possono essere dedotte dal codice.

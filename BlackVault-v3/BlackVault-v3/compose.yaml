@@ -1,0 +1,9 @@
+services:
+  blackvault-v3:
+    build: .
+    ports: ['127.0.0.1:8094:10000']
+    environment:
+      APP_ENV: development
+      CTF_SECRET: '${CTF_SECRET:?required}'
+      ENTRY_CODE: '${ENTRY_CODE:?required}'
+      CTF_FLAG: '${CTF_FLAG:?required}'
