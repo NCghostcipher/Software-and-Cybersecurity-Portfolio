@@ -1,4 +1,4 @@
-﻿# Software & Cybersecurity Portfolio
+# Software & Cybersecurity Portfolio
 
 [English](README.md) | [Italiano](README.it.md)
 
@@ -12,6 +12,7 @@ A collection of software development and cybersecurity projects focused on softw
 |---|---|---|
 | [Charvis](./Charvis/) | Client-server communication platform | Java, TCP/IP, Sockets |
 | [Overclock](./Overclock/) | Web-based roguelike video game | JavaScript, SQL, Cloudflare |
+| [ITSOS News](./ITSOS-News/) | News portal with editorial dashboard, comments, voting and search | PHP, MySQL, JavaScript |
 | [BlackVault V3](./BlackVault-v3/) | Educational web security CTF | PHP, Docker |
 | [AI Containment](./AI-Containment/) | Web and API security challenge | Python, Flask |
 | [Double Layer V3](./Double-Layer-v3/) | Cryptography challenge | Python |

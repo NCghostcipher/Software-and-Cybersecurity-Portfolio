@@ -1,0 +1,6 @@
+ITSOS News — versione 2.1 (logo ITSOS + restyling + elimina notizie)
+PHP procedurale e mysqli + MySQL/MariaDB
+Cancellazione notizie: solo autore, pagina di conferma, POST con CSRF, eliminazione in cascata.
+Database invariato: NON reimportare su un database già configurato.
+
+Consegna completa: aggiunti TXT delle credenziali e istruzioni, SQL incluso e verificato per la cancellazione in cascata.
