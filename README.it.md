@@ -10,6 +10,7 @@ Raccolta di progetti informatici dedicati allo sviluppo software, alla cybersecu
 
 | Progetto | Descrizione | Tecnologie |
 |---|---|---|
+| [Nexus Studio](./Nexus-Studio/README.md) | CMS bilingue sicuro e automazione della pubblicazione | Python, JavaScript, SQL, TiDB Cloud, Cloudflare Workers |
 | [Charvis](./Charvis/) | Piattaforma di comunicazione client-server | Java, TCP/IP, Socket |
 | [Overclock](./Overclock/) | Videogioco web roguelike | JavaScript, SQL, Cloudflare |
 | [ITSOS News](./ITSOS-News/) | Portale di notizie con area redattori, commenti, voti e ricerca | PHP, MySQL, JavaScript |
