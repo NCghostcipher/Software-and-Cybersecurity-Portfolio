@@ -58,3 +58,12 @@ Intentionally vulnerable applications must never be used in production.
 ---
 
 **Build. Explore. Secure.**
+
+
+### [Nexus Studio](./Nexus-Studio/)
+
+**EN:** Custom bilingual portfolio CMS with local administration, cloud database integration, static deployment automation, release backups and integrity verification.
+
+**IT:** CMS personalizzato per un portfolio bilingue con gestione locale, integrazione di un database cloud, automazione del deployment statico, backup delle release e verifica di integritÃ .
+
+[Live portfolio / Portfolio online](https://nexus-portfolio.ghostcipher.workers.dev/) Â· [Technical documentation / Documentazione tecnica](./Nexus-Studio/README.md)
